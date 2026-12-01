@@ -181,4 +181,9 @@
     right: 0;
     border-right-color: var(--border);
   }
+
+}
+.MainButtons{
+  margin-left: 100px;
+  margin-right: 200px;
 }
