@@ -5,14 +5,19 @@
     display: block;
     border-radius: 8px;
 }
-.ScreenshotsContainer {
-    padding: 24px;
-    
+
+.AllNoimg{
+    padding-inline: 24px;
 }
+
 .screenshots {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 24px;
+}
+.GameDesc{
+    justify-content: left;
+    text-align: left;
 }
 .GameCard {
     position: relative;
@@ -40,7 +45,6 @@
 
 .commentBox {
     border: 1px solid #ccc;
-    padding: 10px;
     width: 50%;
     margin-bottom: 10px;
     border-radius: 5px;
@@ -56,5 +60,87 @@
 
 .addcomment{
     size: 30px;
-    color: rgb(255, 0, 0);
+    align-items: left;
+    background-color: inherit;
+    border: inherit;
+    font-size: 35px;
+    
+}
+.addCommentSection{
+display: flex;
+flex-direction: column;
+padding: 24px;
+gap: 2px;
+ border: 38px;
+ align-items: left;
+
+}
+
+.CommentsHeader{
+    display: flex;
+    justify-content: left;
+    gap: 20px;
+    
+
+}
+
+.InputComment {
+    height: 50px;
+     width: 500px;
+     border-radius: 8px;
+   
+}
+
+.submitComment{
+    height: 30px;
+     width: 500px;
+     border-radius: 8px;
+}
+
+.CommentSingleAll{
+    background-color: rgb(66, 68, 68);
+    border-radius: 9px;
+    padding: 10px 14px; 
+    
+}
+
+
+.CommentSingleAll p{
+
+    margin: 0;
+}
+
+h3{
+    text-align: left;
+
+}
+
+.Allcoments{
+    margin-top: 10px;
+    text-align: left;
+   
+}
+
+.reply
+{
+    margin-left: 80px;
+}
+.buttonundercomment{
+    margin-top: 4px;      
+    display: flex;
+    gap: 6px;
+    background-color: inherit;
+    border: inherit;
+}
+
+
+.buttonundercomment button{
+    background-color: inherit;
+    border: inherit;
+}
+
+
+.infoDetails{
+    text-align: left;
+    padding-inline: 64px;
 }

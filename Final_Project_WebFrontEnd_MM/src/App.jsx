@@ -6,6 +6,7 @@ import { authorise } from './firebase';
 import { Routes, Route, Link } from 'react-router-dom';
 import { useUser } from './LoggedUser.jsx';
 import './App.css';
+import Profile from "./Profile";
 
 function App() {
  
@@ -17,13 +18,15 @@ function App() {
 
     <div className="App">
       <nav>
+        <div className = "topNav">
         <Link to="/" className="MainButtons">Home</Link>
 
 
         {userInfo && <h1 className="MainButtons">Welcome, {userInfo.fullName}</h1>}
         {!loading && (user ? <button className="AA" onClick={handleLogout}>Log out ({user.email})</button> : <Link className="MainButtons" to="/login">Log in</Link>)}
 
-
+        <Link className="MainButtons" to="/profile">Profile</Link>
+        </div>
       </nav>
 
 
@@ -32,6 +35,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<GamesHub />} />
         <Route path="/game/:id" element={<GameDetails />} />
+        <Route path = "/profile"  element={<Profile />} />
       </Routes>
 
     </div>

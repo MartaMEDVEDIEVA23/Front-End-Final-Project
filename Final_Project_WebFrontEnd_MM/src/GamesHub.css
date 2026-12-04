@@ -7,21 +7,92 @@
 }
 
 .GamesCards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 24px;
-     text-decoration: none !important;
-}
-.searchAndFilter {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+  text-decoration: none !important;
+  padding: 0 20px;
 }
 
-#searchbar, #GanresFilter {
+.searchAndFilter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  margin: 20px 0;
+}
+
+#searchbar,
+#GanresFilter select,
+.filterSelect {
+  box-sizing: border-box;
   border-radius: 8px;
-  padding: 10px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  
+  padding: 0 14px;
+  height: 40px;
+  font-size: 16px;
+  margin: 0;
+
+
+}
+
+#searchbar {
+  flex: 1;
+  min-width: 0;
+
+}
+
+#GanresFilter select,
+.filterSelect {
+  appearance: none;
+  border-radius: 8px;
+  width: 150px;
+}
+
+.pagesPart {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  margin: 20px 0;
+  justify-content: center;
+}
+
+.page {
+   box-sizing: border-box;
+  border-radius: 8px; 
+   width: 100px;
+  height: 40px;
+  font-size: 16px;
+
+}
+
+
+.ImageInfo{
+  position: relative;
+  overflow: hidden;
+}
+
+
+.GameInfo{
+  position: absolute;
+  inset:0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 18px;
+  opacity: 0;               
+  transition: opacity 0.3s;
+
+}
+
+.GameInfo p{
+  margin:0;
+}
+
+.GameCard:hover .GameInfo {
+  opacity: 1;
 }
