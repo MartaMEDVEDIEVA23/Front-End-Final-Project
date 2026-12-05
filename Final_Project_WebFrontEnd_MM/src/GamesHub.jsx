@@ -13,17 +13,19 @@ function GamesHub() {
     const [platform, setPlatform] = useState("")
     const [allPlatforms, setAllplatforms] = useState([])
     const Key = "eab0b366d432427d8acfc92c97e5b3f2";
-    let pageSize = 25;
+    let pageSize = 40;
     const totalPages = Math.ceil(totalGames / pageSize);
 
     const blockedTags = ["nsfw", "sexual-content", "nudity", "hentai", "erotic"];
+    const BLOCKED_WORDS = /\b(hentai|futa|milf|goon|nsfw|porn|sexy|lewd|waifu|HOT HALLOWEEN|Gooning|Taboo University Book Two|LoveR Kiss Endless Memories - DLC Costume Set)\b/i;
     const limit = new Date();
     limit.setMonth(limit.getMonth() + 1);
     const limitStr = limit.toISOString().slice(0, 10);
 
     function isApropriate(game) {
-        if (game.esrb_rating?.slug == "adults-only") return false;
-        return !game.tags?.some((t) => blockedTags.includes(t.slug));
+        if (game.esrb_rating?.slug === "adults-only") return false;
+        if (game.tags?.some((t) => blockedTags.includes(t.slug))) return false;
+        return !BLOCKED_WORDS.test(game.name);
     }
 
     function hasInfo(game) {
@@ -42,6 +44,10 @@ function GamesHub() {
         search && params.set("search", search);
         ordering && params.set("ordering", ordering)
         platform && params.set("parent_platforms", platform);
+        if (type === "games") {
+            params.set("exclude_additions", true);
+            if (!ordering && !search) params.set("ordering", "-added");
+        }
         !search && ordering.includes("released") && params.set("dates", `1900-01-01,${limitStr}`);
         !search && (ordering.includes("metacritic") || ordering === "released") && params.set("metacritic", "1,100"); const rep = await fetch(`https://api.rawg.io/api/${type}?${params}`);
         if (!rep.ok) throw new Error("Failed at fetting games Please fix it Marta");
@@ -109,7 +115,7 @@ function GamesHub() {
                                 <div className="GameInfo">
                                     <p>⭐ {ordering.includes("metacritic") && game.metacritic
                                         ? `${(game.metacritic / 20).toFixed(1)} / 5`
-                                        : game.rating ? `${game.rating.toFixed(1)} / 5`: game.metacritic ? `${(game.metacritic / 20).toFixed(1)} / 5` : "No rating"}</p>
+                                        : game.rating ? `${game.rating.toFixed(1)} / 5` : game.metacritic ? `${(game.metacritic / 20).toFixed(1)} / 5` : "No rating"}</p>
                                     <p>{game.released || "Unknown"}</p>
 
                                 </div>
